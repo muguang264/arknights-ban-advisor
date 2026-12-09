@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "game": "明日方舟 · 卫戍协议·规程",
+  "dataVersion": "V3_1_1",
+  "patch": "1.0.1",
+  "dataDate": "2026-12-02",
+  "playVersion": "2026.11.8（2026-12-02 更新）",
+  "note": "abbr 为玩家常用简写；coreBond 为核心盟约，secondaryBonds 为次要盟约，carry 为终端输出干员。",
+  "playstyles": [
+    {
+      "id": "victoria-skillful-chengshan",
+      "abbr": "维灵澄闪",
+      "coreBond": "维多利亚",
+      "secondaryBonds": [
+        "灵巧"
+      ],
+      "carry": "澄闪",
+      "carryAbbr": "澄闪",
+      "confirmed": true,
+      "notes": "",
+      "keyOperators": []
+    },
+    {
+      "id": "kjerag-precise-skillful-newangel",
+      "abbr": "谢精灵新能",
+      "coreBond": "谢拉格",
+      "secondaryBonds": [
+        "精准",
+        "灵巧"
+      ],
+      "carry": "新约能天使",
+      "carryAbbr": "新能",
+      "confirmed": true,
+      "notes": "",
+      "keyOperators": []
+    },
+    {
+      "id": "ursus-precise-swift-yanfox",
+      "abbr": "乌精迅焰梓",
+      "coreBond": "乌萨斯",
+      "secondaryBonds": [
+        "精准",
+        "迅捷"
+      ],
+      "carry": "焰狐龙梓兰",
+      "carryAbbr": "焰梓",
+      "confirmed": true,
+      "notes": "“焰梓”为焰狐龙梓兰的玩家简称",
+      "keyOperators": []
+    },
+    {
+      "id": "iberia-precise-skillful-eriniya",
+      "abbr": "伊精灵艾丽妮",
+      "coreBond": "伊比利亚",
+      "secondaryBonds": [
+        "精准",
+        "灵巧"
+      ],
+      "carry": "艾丽妮",
+      "carryAbbr": "艾丽妮",
+      "confirmed": true,
+      "notes": "",
+      "keyOperators": []
+    },
+    {
+      "id": "kazimierz-raid-indomitable-mlynar",
+      "abbr": "卡突袭不屈叔叔",
+      "coreBond": "卡西米尔",
+      "secondaryBonds": [
+        "突袭",
+        "不屈"
+      ],
+      "carry": "玛恩纳",
+      "carryAbbr": "叔叔",
+      "confirmed": true,
+      "notes": "“叔叔”为玛恩纳的玩家俗称",
+      "keyOperators": []
+    },
+    {
+      "id": "leithania-swift-arcane-viviana",
+      "abbr": "莱灵迅奥薇薇安娜",
+      "coreBond": "莱塔尼亚",
+      "secondaryBonds": [
+        "灵巧",
+        "迅捷",
+        "奥术"
+      ],
+      "carry": "薇薇安娜",
+      "carryAbbr": "薇薇安娜",
+      "confirmed": true,
+      "notes": "",
+      "keyOperators": []
+    },
+    {
+      "id": "siracusa-swift-belone",
+      "abbr": "叙迅贝洛内",
+      "coreBond": "叙拉古",
+      "secondaryBonds": [
+        "迅捷"
+      ],
+      "carry": "贝洛内",
+      "carryAbbr": "贝洛内",
+      "confirmed": true,
+      "notes": "",
+      "keyOperators": []
+    },
+    {
+      "id": "yan-skillful-blazingchen",
+      "abbr": "炎灵火陈",
+      "coreBond": "炎",
+      "secondaryBonds": [
+        "灵巧"
+      ],
+      "carry": "赤刃明霄陈",
+      "carryAbbr": "火陈",
+      "confirmed": true,
+      "notes": "“火陈”为赤刃明霄陈的玩家简称",
+      "keyOperators": []
+    }
+  ]
+}
