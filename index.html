@@ -30,6 +30,19 @@ h2{font-size:16px;margin:0 0 16px;color:#d4f3ff;letter-spacing:.5px;font-weight:
 .chip.ok .dot{background:var(--cyan);box-shadow:0 0 6px var(--cyan)}
 .chip.ban .dot{background:#4a5562}
 .rec-cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.rec-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.rec-grid{grid-template-columns:1fr}}
+.rec-grid .card{margin-bottom:0}
+.card-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.st-badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:#08110f;letter-spacing:.3px}
+.card.st-full{border-left:4px solid var(--cyan)}
+.card.st-deg{border-left:4px solid var(--amber)}
+.card.st-ex{border-left:4px solid #ff7a7a;opacity:.72}
+.card.st-full .st-badge{background:var(--cyan)}
+.card.st-deg .st-badge{background:var(--amber)}
+.card.st-ex .st-badge{background:#ff8a8a}
+.exnote{color:#ff8a8a !important}
 .rec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .univhead{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:400}
 @media(max-width:820px){.rec-cols{grid-template-columns:1fr}.row .cap{width:100%}}
@@ -92,13 +105,9 @@ button.ghost:hover{color:var(--cyan);border-color:#2f6}
 </div>
 
 <div class="panel" id="recPanel" style="display:none">
-  <h2>3. 流派推荐</h2>
-  <div class="rec-cols">
-    <div class="col full"><h3>✅ 完全可玩</h3><div id="recFull"></div></div>
-    <div class="col deg"><h3>⚠️ 降级可玩</h3><div id="recDeg"></div></div>
-    <div class="col ex"><h3>❌ 排除</h3><div id="recEx"></div></div>
-  </div>
-  <div class="hint">规则：核心盟约被 ban → 排除；次要盟约被 ban → 降级（仍可玩但变弱）；无依赖被 ban → 完全可玩。</div>
+  <h2>3. 流派推荐 <span style="font-size:12px;color:var(--dim);font-weight:400">（按推荐度排序）</span></h2>
+  <div id="recGrid" class="rec-grid"></div>
+  <div class="hint">排序：完全可玩 → 降级（被 ban 次要越少越靠前）→ 排除；边框颜色与徽标表示状态。</div>
 </div>
 
 </div>
@@ -357,30 +366,40 @@ var OPERATORS = [{"name": "华法琳", "bonds": ["灵巧", "聚合"], "tier": 4,
     el.innerHTML=html;
   }
   function renderRecs(bset){
-    var full=[],deg=[],ex=[];
+    var items=[];
     PLAYSTYLES.forEach(function(ps,idx){
       var coreBan=!!bset[ps.coreBond];
       var hit=ps.secondaryBonds.filter(function(b){return !!bset[b];});
-      if(coreBan) ex.push({ps:ps,idx:idx});
-      else if(hit.length===0) full.push({ps:ps,idx:idx});
-      else deg.push({ps:ps,idx:idx,hit:hit});
+      var tier = coreBan?'ex':(hit.length?'deg':'full');
+      items.push({ps:ps,idx:idx,tier:tier,hit:coreBan?[]:hit});
     });
-    deg.sort(function(a,b){return a.hit.length-b.hit.length || a.idx-b.idx;});
-    var cur={};
-    full.forEach(function(it){cur[it.ps.abbr]='full';});
-    deg.forEach(function(it){cur[it.ps.abbr]='deg';});
-    ex.forEach(function(it){cur[it.ps.abbr]='ex';});
+    var order={full:0,deg:1,ex:2};
+    items.sort(function(a,b){
+      if(order[a.tier]!==order[b.tier]) return order[a.tier]-order[b.tier];
+      if(a.tier==='deg' && a.hit.length!==b.hit.length) return a.hit.length-b.hit.length;
+      return a.idx-b.idx;
+    });
+    var cur={}; items.forEach(function(it){cur[it.ps.abbr]=it.tier;});
     var changed={}, changes=[];
     if(prevTiers){ for(var ab in cur){ if(prevTiers[ab] && prevTiers[ab]!==cur[ab]){ changed[ab]=true; changes.push(ab+' '+TIER_LABEL[prevTiers[ab]]+'→'+TIER_LABEL[cur[ab]]); } } }
     var hadPrev=!!prevTiers; prevTiers=cur;
-    function card(it,cls){ return '<div class="card '+(cls||'')+(changed[it.ps.abbr]?' changed':'')+'"><span class="nm">'+it.ps.abbr+'</span><span class="carry">'+it.ps.carry+'</span>'
-      +'<div class="meta">核心 '+(it.ps.coreBond||'无')+' · 次要 '+(it.ps.secondaryBonds.join('、')||'—')+'</div>'
-      +(it.hit?('<div class="opgroup"><span class="opkey">被ban</span><span class="opnames">'+it.hit.map(function(b){return '<span class="opchip secban">'+b+'</span>';}).join('')+'</span></div>'):'')
-      +'</div>'; }
-    $('#recFull').innerHTML = full.length? full.map(function(it){return card(it);}).join('') : '<div class="empty">本局无完全可玩流派</div>';
-    $('#recDeg').innerHTML = deg.length? deg.map(function(it){return card(it);}).join('') : '<div class="empty">—</div>';
-    $('#recEx').innerHTML = ex.length? ex.map(function(it){return card(it,'exclude');}).join('') : '<div class="empty">—</div>';
-    if(!hadPrev) toast('已生成推荐 · 共 '+PLAYSTYLES.length+' 个流派');
+    var BADGE={full:'✅ 完全可玩',deg:'⚠️ 降级可玩',ex:'❌ 排除'};
+    function card(it){
+      var ps=it.ps;
+      var h='<div class="card st-'+it.tier+(changed[ps.abbr]?' changed':'')+'">';
+      h+='<div class="card-top"><span class="st-badge">'+BADGE[it.tier]+'</span></div>';
+      h+='<div class="nm">'+ps.abbr+'<span class="carry">'+ps.carry+'</span></div>';
+      h+='<div class="meta">核心 '+(ps.coreBond||'无')+' · 次要 '+(ps.secondaryBonds.join('、')||'—')+'</div>';
+      if(it.tier==='deg' && it.hit.length){
+        h+='<div class="opgroup"><span class="opkey">被ban</span><span class="opnames">'+it.hit.map(function(b){return '<span class="opchip secban">'+b+'</span>';}).join('')+'</span></div>';
+      } else if(it.tier==='ex' && ps.coreBond){
+        h+='<div class="meta exnote">核心「'+ps.coreBond+'」被 ban</div>';
+      }
+      h+='</div>';
+      return h;
+    }
+    $('#recGrid').innerHTML = items.map(card).join('');
+    if(!hadPrev) toast('已生成推荐 · 共 '+items.length+' 个流派');
     else if(changes.length) toast('已按当前 ban 更新 · '+changes.join('；'));
     else toast('已更新 · 推荐结果无变化');
   }
