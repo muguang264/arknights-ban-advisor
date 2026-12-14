@@ -1,11 +1,11 @@
 {
-  "schema": 1,
+  "schema": 2,
   "game": "明日方舟 · 卫戍协议·规程",
   "dataVersion": "V3_1_1",
   "patch": "1.0.1",
-  "dataDate": "2026-12-02",
+  "dataDate": "2026-12-14",
   "playVersion": "2026.11.8（2026-12-02 更新）",
-  "note": "abbr 为玩家常用简写；coreBond 为核心盟约，secondaryBonds 为次要盟约，carry 为终端输出干员。",
+  "note": "abbr 为玩家常用简写；coreBond 为核心盟约，secondaryBonds 为次要盟约，carry 为终端输出干员；keyOperators 为推荐卡展示的核心干员（按 tier 升序展示）。operators.json 中 \"board\": false 表示该干员不进入网页版 5×6 矩阵（仅用于核心干员/ban 判定）。",
   "playstyles": [
     {
       "id": "victoria-skillful-chengshan",
@@ -18,21 +18,26 @@
       "carryAbbr": "澄闪",
       "confirmed": true,
       "notes": "",
-      "keyOperators": []
+      "keyOperators": [
+        "华法琳"
+      ]
     },
     {
-      "id": "kjerag-precise-skillful-newangel",
-      "abbr": "谢精灵新能",
+      "id": "kjerag-precise-swift-xuelie",
+      "abbr": "谢精迅雪猎",
       "coreBond": "谢拉格",
       "secondaryBonds": [
         "精准",
-        "灵巧"
+        "迅捷"
       ],
-      "carry": "新约能天使",
-      "carryAbbr": "新能",
+      "carry": "雪猎",
+      "carryAbbr": "雪猎",
       "confirmed": true,
       "notes": "",
-      "keyOperators": []
+      "keyOperators": [
+        "华法琳",
+        "W"
+      ]
     },
     {
       "id": "ursus-precise-swift-yanfox",
@@ -46,7 +51,10 @@
       "carryAbbr": "焰梓",
       "confirmed": true,
       "notes": "“焰梓”为焰狐龙梓兰的玩家简称",
-      "keyOperators": []
+      "keyOperators": [
+        "蕾缪安",
+        "W"
+      ]
     },
     {
       "id": "iberia-precise-skillful-eriniya",
@@ -60,21 +68,27 @@
       "carryAbbr": "艾丽妮",
       "confirmed": true,
       "notes": "",
-      "keyOperators": []
+      "keyOperators": [
+        "格雷伊"
+      ]
     },
     {
       "id": "kazimierz-raid-indomitable-mlynar",
-      "abbr": "卡突袭不屈叔叔",
+      "abbr": "卡灵不屈叔叔",
       "coreBond": "卡西米尔",
       "secondaryBonds": [
-        "突袭",
+        "灵巧",
         "不屈"
       ],
       "carry": "玛恩纳",
       "carryAbbr": "叔叔",
       "confirmed": true,
-      "notes": "“叔叔”为玛恩纳的玩家俗称",
-      "keyOperators": []
+      "notes": "“叔叔”为玛恩纳玩家俗称",
+      "keyOperators": [
+        "隐德来希",
+        "云迹",
+        "格雷伊"
+      ]
     },
     {
       "id": "leithania-swift-arcane-viviana",
@@ -89,7 +103,12 @@
       "carryAbbr": "薇薇安娜",
       "confirmed": true,
       "notes": "",
-      "keyOperators": []
+      "keyOperators": [
+        "溯源",
+        "华法琳",
+        "W",
+        "霍尔海雅"
+      ]
     },
     {
       "id": "siracusa-swift-belone",
@@ -115,7 +134,28 @@
       "carryAbbr": "火陈",
       "confirmed": true,
       "notes": "“火陈”为赤刃明霄陈的玩家简称",
-      "keyOperators": []
+      "keyOperators": [
+        "华法琳"
+      ]
+    },
+    {
+      "id": "noCore-precise-skillful-arcane-angel",
+      "abbr": "精灵奥能天使",
+      "coreBond": "",
+      "secondaryBonds": [
+        "精准",
+        "灵巧",
+        "奥术"
+      ],
+      "carry": "能天使",
+      "carryAbbr": "能天使",
+      "confirmed": true,
+      "notes": "无核心盟约",
+      "keyOperators": [
+        "格雷伊",
+        "华法琳",
+        "霍尔海雅"
+      ]
     }
   ]
 }

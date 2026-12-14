@@ -1,5 +1,23 @@
 [
   {
+    "name": "格雷伊",
+    "bonds": [
+      "精准",
+      "灵巧"
+    ],
+    "tier": 2,
+    "universal": true
+  },
+  {
+    "name": "伊桑",
+    "bonds": [
+      "奥术",
+      "突袭"
+    ],
+    "tier": 3,
+    "universal": true
+  },
+  {
     "name": "华法琳",
     "bonds": [
       "灵巧",
@@ -145,5 +163,14 @@
       "坚守"
     ],
     "tier": 3
+  },
+  {
+    "name": "蕾缪安",
+    "bonds": [
+      "精准",
+      "迅捷"
+    ],
+    "tier": 6,
+    "board": false
   }
 ]

@@ -20,7 +20,8 @@
 用法：
 1. 打开游戏 ban 位界面截图，拖入 / 点选 / `Ctrl+V` 粘贴。
 2. 自动识别被 ban 盟约，输出「完全可玩 / 降级可玩 / 排除」。
-3. 点击任意盟约标签可手动切换 可用 / ban，推荐实时更新。
+3. “次要盟约叠层 ban 位”以 **5 × 6 矩阵**展示：行为盟约（精准 / 灵巧 / 奥术 / 迅捷 / 通用），列为等阶 **Ⅰ–Ⅵ**；绿色 = 可用，红色划线 = 当前 ban 位下不可用。
+4. 每张流派卡下方的 **核心** 行列出该流派的核心干员，名字后紧跟其等阶罗马数字（如 `华法琳Ⅳ`）；若某次要将盟约被 ban，卡片「次要」一栏会加灰色中划线。
 
 ---
 
@@ -89,28 +90,51 @@
 ## 目录结构
 
 ```
-index.html                 版本一：网页版（单文件）
-operators.json             干员池（名称/盟约/等阶）
-playstyles.json            流派配置
+index.html                 版本一：网页版（单文件，数据内嵌）
+operators.json             干员池（名称/盟约/等阶/是否进矩阵）
+playstyles.json            流派配置（含核心干员 keyOperators）
+.gitignore                 忽略本地测试截图、__pycache__、打包产物
 desktop/
   ban_scanner.py           版本二主程序（置顶小窗）
   detector.py              纯 Python 识别算法
   templates.json           26 个盟约图标模板
-  operators.json           干员池（副本）
-  playstyles.json          流派配置（副本）
+  operators.json           干员池（副本，与根目录一致）
+  playstyles.json          流派配置（副本，与根目录一致）
   requirements.txt         Python 依赖
   run_windows.bat          一键运行（Windows）
   build_exe.bat            一键打包 exe（Windows）
   app.png / app.ico        小窗与 exe 图标（透明 PNG → ico，可替换）
   README.md                小窗版说明
-icons/                     网页/调试用的图标素材
-docs/                      开发与流派记录
 ```
+
+> 本地自测用的截图放在 `test/`（已在 `.gitignore` 中忽略，**不入库**）。
 
 ---
 
 ## 数据更新
-赛季更新时，替换 `operators.json`、`playstyles.json`、`desktop/templates.json` 即可（网页版需重新构建或在页面里重新导入数据；小窗版直接重启生效）。
+
+赛季更新时：
+1. 修改 `operators.json`、`playstyles.json`、`desktop/templates.json`；
+2. 把 `operators.json` / `playstyles.json` 复制一份到 `desktop/`（两边必须一致）；
+3. 同步修改 `index.html` 里内嵌的 `OPERATORS` / `PLAYSTYLES` / `CORE_OPS` 三处数据（网页版是单文件，不会自动读取 JSON）；
+4. 小窗版重启生效，网页版刷新即可。
+
+字段说明：
+- `operators.json`：`tier` 为等阶（1–6，矩阵列与核心干员排序都用它）；`universal: true` 表示进「通用」行；`board: false` 表示**不进入网页版 5×6 矩阵**（例如只用来凑核心干员列表的蕾缪安），但仍参与 ban 判定与核心干员排序。
+- `playstyles.json`：`keyOperators` 为推荐卡「核心」行展示的干员（按 tier 升序渲染）；小窗版暂未使用该字段。
+
+---
+
+## 更新记录
+
+### 2026-12-14
+- 网页版「次要盟约叠层 ban 位」重构为 **5×6 矩阵**（行 = 盟约，列 = 等阶 Ⅰ–Ⅵ）。
+- 新增干员：格雷伊（Ⅱ 阶，精准+灵巧）、伊桑（Ⅲ 阶，奥术+突袭）、蕾缪安（Ⅵ 阶，精准+迅捷，不入矩阵）。
+- 流派「谢精灵新能 / 新约能天使」→「**谢精迅雪猎 / 雪猎**」，次要盟约改为 精准 + 迅捷。
+- 推荐卡新增「核心」干员行（`keyOperators`），并按等阶显示罗马数字。
+- 推荐卡「次要」一栏：受限盟约加灰色中划线；移除标题后的「· 已变化」提示（保留闪框动画）。
+- 盟约图标改为内嵌手绘 SVG（贴近游戏图标，16px 下可辨认），带阶列头改为罗马数字。
+- 数据源 `operators.json` / `playstyles.json`（含 `desktop/` 副本）与网页版对齐；小窗版支持 `board: false`。
 
 ## 免责声明
 非官方工具，仅供个人学习与配队参考。游戏数值与术语归原权利人所有。

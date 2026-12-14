@@ -49,7 +49,7 @@ def op_groups(ps, bset):
     for cov in ps.get('secondaryBonds', []):
         lst=[]
         for o in OPERATORS:
-            if o.get('universal') or o['name'] in used: continue
+            if o.get('board') is False or o.get('universal') or o['name'] in used: continue
             if o.get('group'):
                 if o['group'] != cov: continue
             else:
@@ -254,7 +254,7 @@ class App:
         t.insert('end','\n')
 
     def _line_universal(self,t,bset):
-        uni=sorted([o for o in OPERATORS if o.get('universal')],key=lambda o:o.get('tier',99))
+        uni=sorted([o for o in OPERATORS if o.get('universal') and o.get('board') is not False],key=lambda o:o.get('tier',99))
         if not uni: return
         t.insert('end','通用叠层：','dim')
         for o in uni:
