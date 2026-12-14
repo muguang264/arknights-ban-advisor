@@ -14,6 +14,17 @@ BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
 import detector as D
 
+# Windows 高 DPI：让截屏拿到真实像素，避免 125%/150% 缩放把游戏画面downscale后识别失真
+if sys.platform == 'win32':
+    try:
+        import ctypes
+        try:
+            ctypes.windll.shcore.SetProcessDpiAwareness(2)   # PER_MONITOR_DPI_AWARE
+        except Exception:
+            ctypes.windll.user32.SetProcessDPIAware()
+    except Exception:
+        pass
+
 BG="#0e141b"; PANEL="#141c26"; FG="#dbe6f0"; DIM="#8a9aab"
 OKC="#37e2c8"; AMBER="#ffb454"; RED="#ff7a7a"; LINE="#243140"
 
@@ -77,8 +88,8 @@ def banned_set_from(res):
             s.add(ID2CN.get(c['id'], c['id']))
     return s
 
-def capture_rgb():
-    im = ImageGrab.grab()
+def capture_rgb(all_screens=False):
+    im = ImageGrab.grab(all_screens=all_screens)
     return np.asarray(im.convert('RGB'))
 
 def detect_image_path(path):
@@ -210,8 +221,13 @@ class App:
 
     def _capture_then_detect(self):
         try:
-            a=capture_rgb()
-            res=D.detect(a, TEMPLATES)
+            try:
+                a=capture_rgb()
+                res=D.detect(a, TEMPLATES)
+            except Exception:
+                # 主屏没截到完整面板时（多显示器 / 游戏在副屏），再试一次整个虚拟桌面
+                a=capture_rgb(all_screens=True)
+                res=D.detect(a, TEMPLATES)
             self.render(res)
             self.set_status('识别完成 · %d 个盟约' % len(res['cells']))
         except Exception as e:
