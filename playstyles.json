@@ -1,31 +1,21 @@
 {
-  "schema": 2,
+  "schema": 4,
   "game": "明日方舟 · 卫戍协议·规程",
   "dataVersion": "V3_1_1",
   "patch": "1.0.1",
-  "dataDate": "2026-12-14",
+  "dataDate": "2026-12-25",
   "playVersion": "2026.11.8（2026-12-02 更新）",
-  "note": "abbr 为玩家常用简写；coreBond 为核心盟约，secondaryBonds 为次要盟约，carry 为终端输出干员；keyOperators 为推荐卡展示的核心干员（按 tier 升序展示）。operators.json 中 \"board\": false 表示该干员不进入网页版 5×6 矩阵（仅用于核心干员/ban 判定）。",
+  "note": "abbr 为玩法简称；tactic 为策略名（卡片标题显示为「简称（策略名） 终端」）；category 为类别（四合院 / 走地）；coreBond 为核心盟约显示串，coreBonds 为核心盟约数组（可多个，全部被 ban 才「排除」）；secondaryBonds 为次要盟约；carry 为终端输出干员；keyOperators 为推荐卡「核心」行展示的干员；abbrParts 为标题中点分段的可选前缀（如 四姓灵锏 → 四姓·灵·锏）；coreLabel 为卡片上核心盟约的显示名（如 三姓）。",
   "playstyles": [
     {
-      "id": "victoria-skillful-chengshan",
-      "abbr": "维灵澄闪",
-      "coreBond": "维多利亚",
-      "secondaryBonds": [
-        "灵巧"
-      ],
-      "carry": "澄闪",
-      "carryAbbr": "澄闪",
-      "confirmed": true,
-      "notes": "",
-      "keyOperators": [
-        "华法琳"
-      ]
-    },
-    {
-      "id": "kjerag-precise-swift-xuelie",
+      "id": "siheyuan-kjerag-precise-swift-xuelie",
+      "category": "四合院",
       "abbr": "谢精迅雪猎",
+      "tactic": "小贾",
       "coreBond": "谢拉格",
+      "coreBonds": [
+        "谢拉格"
+      ],
       "secondaryBonds": [
         "精准",
         "迅捷"
@@ -35,85 +25,184 @@
       "confirmed": true,
       "notes": "",
       "keyOperators": [
-        "华法琳",
-        "W"
+        "陨星"
       ]
     },
     {
-      "id": "ursus-precise-swift-yanfox",
-      "abbr": "乌精迅焰梓",
-      "coreBond": "乌萨斯",
+      "id": "siheyuan-nocore-precise-skillful-arcane-huangla",
+      "category": "四合院",
+      "abbr": "精灵奥荒拉",
+      "tactic": "小贾",
+      "coreBond": "",
+      "coreBonds": [],
       "secondaryBonds": [
         "精准",
-        "迅捷"
+        "灵巧",
+        "奥术"
       ],
-      "carry": "焰狐龙梓兰",
-      "carryAbbr": "焰梓",
+      "carry": "荒拉",
+      "carryAbbr": "荒拉",
       "confirmed": true,
-      "notes": "“焰梓”为焰狐龙梓兰的玩家简称",
+      "notes": "无核心盟约",
       "keyOperators": [
-        "蕾缪安",
-        "W"
+        "霍尔海雅"
       ]
     },
     {
-      "id": "iberia-precise-skillful-eriniya",
-      "abbr": "伊精灵艾丽妮",
-      "coreBond": "伊比利亚",
+      "id": "siheyuan-kjerag-precise-skillful-xinneng",
+      "category": "四合院",
+      "abbr": "谢精灵新能",
+      "tactic": "小贾",
+      "coreBond": "谢拉格",
+      "coreBonds": [
+        "谢拉格"
+      ],
       "secondaryBonds": [
         "精准",
         "灵巧"
       ],
-      "carry": "艾丽妮",
-      "carryAbbr": "艾丽妮",
+      "carry": "新能",
+      "carryAbbr": "新能",
+      "confirmed": true,
+      "notes": "",
+      "keyOperators": []
+    },
+    {
+      "id": "siheyuan-tricore-skillful-jian",
+      "category": "四合院",
+      "abbr": "四姓灵锏",
+      "tactic": "小贾",
+      "coreBond": "谢拉格、卡西米尔、莱塔尼亚",
+      "coreBonds": [
+        "谢拉格",
+        "卡西米尔",
+        "莱塔尼亚"
+      ],
+      "secondaryBonds": [
+        "灵巧"
+      ],
+      "carry": "锏",
+      "carryAbbr": "锏",
+      "confirmed": true,
+      "notes": "三姓 = 谢拉格、卡西米尔、莱塔尼亚",
+      "keyOperators": [
+        "薇薇安娜"
+      ],
+      "abbrParts": [
+        "四姓",
+        "灵"
+      ],
+      "coreLabel": "三姓"
+    },
+    {
+      "id": "zoudi-ursus-skillful-swift-aoerjia",
+      "category": "走地",
+      "abbr": "乌灵迅奥尔佳",
+      "tactic": "大变",
+      "coreBond": "乌萨斯",
+      "coreBonds": [
+        "乌萨斯"
+      ],
+      "secondaryBonds": [
+        "灵巧",
+        "迅捷"
+      ],
+      "carry": "奥尔佳",
+      "carryAbbr": "奥尔佳",
       "confirmed": true,
       "notes": "",
       "keyOperators": [
-        "格雷伊"
+        "华法琳"
       ]
     },
     {
-      "id": "kazimierz-raid-indomitable-mlynar",
-      "abbr": "卡灵不屈叔叔",
+      "id": "zoudi-egir-skillful-kelaimensha",
+      "category": "走地",
+      "abbr": "阿灵克莱门莎",
+      "tactic": "Pith",
+      "coreBond": "阿戈尔",
+      "coreBonds": [
+        "阿戈尔"
+      ],
+      "secondaryBonds": [
+        "灵巧"
+      ],
+      "carry": "克莱门莎",
+      "carryAbbr": "克莱门莎",
+      "confirmed": true,
+      "notes": "",
+      "keyOperators": [
+        "云迹"
+      ]
+    },
+    {
+      "id": "zoudi-kazimierz-skillful-indom-mlynar",
+      "category": "走地",
+      "abbr": "卡灵不屈玛恩纳",
+      "tactic": "机械师",
       "coreBond": "卡西米尔",
+      "coreBonds": [
+        "卡西米尔"
+      ],
       "secondaryBonds": [
         "灵巧",
         "不屈"
       ],
       "carry": "玛恩纳",
-      "carryAbbr": "叔叔",
-      "confirmed": true,
-      "notes": "“叔叔”为玛恩纳玩家俗称",
-      "keyOperators": [
-        "隐德来希",
-        "云迹",
-        "格雷伊"
-      ]
-    },
-    {
-      "id": "leithania-swift-arcane-viviana",
-      "abbr": "莱灵迅奥薇薇安娜",
-      "coreBond": "莱塔尼亚",
-      "secondaryBonds": [
-        "灵巧",
-        "迅捷",
-        "奥术"
-      ],
-      "carry": "薇薇安娜",
-      "carryAbbr": "薇薇安娜",
+      "carryAbbr": "玛恩纳",
       "confirmed": true,
       "notes": "",
       "keyOperators": [
-        "溯源",
-        "华法琳",
-        "W",
-        "霍尔海雅"
+        "云迹"
       ]
     },
     {
-      "id": "siracusa-swift-belone",
+      "id": "zoudi-yan-skillful-huochen",
+      "category": "走地",
+      "abbr": "炎灵火陈",
+      "tactic": "机械师",
+      "coreBond": "炎",
+      "coreBonds": [
+        "炎"
+      ],
+      "secondaryBonds": [
+        "灵巧"
+      ],
+      "carry": "火陈",
+      "carryAbbr": "火陈",
+      "confirmed": true,
+      "notes": "",
+      "keyOperators": []
+    },
+    {
+      "id": "zoudi-victoria-skillful-mofeisi",
+      "category": "走地",
+      "abbr": "维灵莫菲丝",
+      "tactic": "洛洛",
+      "coreBond": "维多利亚",
+      "coreBonds": [
+        "维多利亚"
+      ],
+      "secondaryBonds": [
+        "灵巧"
+      ],
+      "carry": "莫菲丝",
+      "carryAbbr": "莫菲丝",
+      "confirmed": true,
+      "notes": "",
+      "keyOperators": [
+        "云迹"
+      ]
+    },
+    {
+      "id": "zoudi-siracusa-swift-belone",
+      "category": "走地",
       "abbr": "叙迅贝洛内",
+      "tactic": "铃兰",
       "coreBond": "叙拉古",
+      "coreBonds": [
+        "叙拉古"
+      ],
       "secondaryBonds": [
         "迅捷"
       ],
@@ -124,36 +213,44 @@
       "keyOperators": []
     },
     {
-      "id": "yan-skillful-blazingchen",
-      "abbr": "炎灵火陈",
-      "coreBond": "炎",
-      "secondaryBonds": [
-        "灵巧"
+      "id": "zoudi-iberia-skillful-swift-eriniya",
+      "category": "走地",
+      "abbr": "伊灵迅艾丽妮",
+      "tactic": "大变",
+      "coreBond": "伊比利亚",
+      "coreBonds": [
+        "伊比利亚"
       ],
-      "carry": "赤刃明霄陈",
-      "carryAbbr": "火陈",
+      "secondaryBonds": [
+        "灵巧",
+        "迅捷"
+      ],
+      "carry": "艾丽妮",
+      "carryAbbr": "艾丽妮",
       "confirmed": true,
-      "notes": "“火陈”为赤刃明霄陈的玩家简称",
-      "keyOperators": [
-        "华法琳"
-      ]
+      "notes": "",
+      "keyOperators": []
     },
     {
-      "id": "noCore-precise-skillful-arcane-angel",
-      "abbr": "精灵奥能天使",
-      "coreBond": "",
+      "id": "zoudi-leithania-skillful-swift-arcane-viviana",
+      "category": "走地",
+      "abbr": "莱灵迅奥薇薇安娜",
+      "tactic": "大变",
+      "coreBond": "莱塔尼亚",
+      "coreBonds": [
+        "莱塔尼亚"
+      ],
       "secondaryBonds": [
-        "精准",
         "灵巧",
+        "迅捷",
         "奥术"
       ],
-      "carry": "能天使",
-      "carryAbbr": "能天使",
+      "carry": "薇薇安娜",
+      "carryAbbr": "薇薇安娜",
       "confirmed": true,
-      "notes": "无核心盟约",
+      "notes": "",
       "keyOperators": [
-        "格雷伊",
-        "华法琳",
+        "陨星",
         "霍尔海雅"
       ]
     }

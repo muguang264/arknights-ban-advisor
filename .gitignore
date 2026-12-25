@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+desktop/dist/
+desktop/build/
+*.spec
+
+# 本地自测截图（体积大，且含个人游戏截图，不入库）
+test/
+
+# 小条位置等本地配置
+desktop/mini_panel.json
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -6,16 +6,8 @@
       "灵巧"
     ],
     "tier": 2,
-    "universal": true
-  },
-  {
-    "name": "伊桑",
-    "bonds": [
-      "奥术",
-      "突袭"
-    ],
-    "tier": 3,
-    "universal": true
+    "universal": true,
+    "clubGroup": "辅助"
   },
   {
     "name": "华法琳",
@@ -24,15 +16,19 @@
       "聚合"
     ],
     "tier": 4,
-    "universal": true
+    "universal": true,
+    "clubGroup": "辅助"
   },
   {
-    "name": "阿米娅",
+    "name": "薇薇安娜",
     "bonds": [
-      "奇迹"
+      "卡西米尔",
+      "莱塔尼亚",
+      "奥术"
     ],
     "tier": 5,
-    "universal": true
+    "universal": true,
+    "clubGroup": "辅助"
   },
   {
     "name": "霍尔海雅",
@@ -40,7 +36,17 @@
       "精准",
       "奥术"
     ],
-    "tier": 4
+    "tier": 4,
+    "clubGroup": "叠层手"
+  },
+  {
+    "name": "阿米娅",
+    "bonds": [
+      "奇迹"
+    ],
+    "tier": 5,
+    "universal": true,
+    "clubGroup": "辅助"
   },
   {
     "name": "夕",
@@ -66,7 +72,8 @@
       "精准",
       "远见"
     ],
-    "tier": 3
+    "tier": 3,
+    "clubGroup": "叠层手"
   },
   {
     "name": "鸿雪",
@@ -90,7 +97,8 @@
       "灵巧",
       "迅捷"
     ],
-    "tier": 1
+    "tier": 1,
+    "clubGroup": "叠层手"
   },
   {
     "name": "云迹",
@@ -106,7 +114,8 @@
       "萨尔贡",
       "灵巧"
     ],
-    "tier": 5
+    "tier": 5,
+    "clubGroup": "叠层手"
   },
   {
     "name": "隐德来希",
@@ -172,5 +181,38 @@
     ],
     "tier": 6,
     "board": false
+  },
+  {
+    "name": "Mon3tr",
+    "bonds": [
+      "协防干员"
+    ],
+    "tier": 5,
+    "universal": true,
+    "short": "M3",
+    "clubGroup": "辅助"
+  },
+  {
+    "name": "凛御银灰",
+    "bonds": [
+      "谢拉格",
+      "灵巧",
+      "投资人"
+    ],
+    "tier": 5,
+    "universal": true,
+    "short": "异银",
+    "clubGroup": "辅助"
+  },
+  {
+    "name": "卡涅利安",
+    "bonds": [
+      "萨尔贡",
+      "莱塔尼亚",
+      "迅捷"
+    ],
+    "tier": 3,
+    "universal": true,
+    "clubGroup": "辅助"
   }
 ]
