@@ -214,5 +214,31 @@
     "tier": 3,
     "universal": true,
     "clubGroup": "辅助"
+  },
+  {
+    "name": "锏",
+    "bonds": [
+      "谢拉格",
+      "卡西米尔",
+      "莱塔尼亚"
+    ],
+    "tier": 6,
+    "universal": true,
+    "clubGroup": "辅助"
+  },
+  {
+    "name": "荒拉",
+    "bonds": [
+      "叙拉古",
+      "奥术"
+    ],
+    "board": false
+  },
+  {
+    "name": "维什戴尔",
+    "bonds": [
+      "协防干员"
+    ],
+    "board": false
   }
 ]
