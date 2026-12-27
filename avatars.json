@@ -1,0 +1,61 @@
+{
+  "note": "终端头像映射：key 为卡面终端简称（playstyles.json 的 carry / altCarry），prts 为 PRTS 干员名，文件为 PRTS 精英0头像 头像_<prts>.png（缩为 96x96 WebP 后 base64 内嵌到 index.html 的 AVATARS）。",
+  "source": "PRTS 明日方舟中文 Wiki（https://prts.wiki），精英0头像；游戏图片版权归上海鹰角网络科技有限公司所有。",
+  "size": 96,
+  "format": "webp",
+  "updated": "2026-12-27",
+  "avatars": {
+    "雪猎": {
+      "prts": "雪猎",
+      "file": "头像_雪猎.png"
+    },
+    "荒拉": {
+      "prts": "荒芜拉普兰德",
+      "file": "头像_荒芜拉普兰德.png"
+    },
+    "新能": {
+      "prts": "新约能天使",
+      "file": "头像_新约能天使.png"
+    },
+    "锏": {
+      "prts": "锏",
+      "file": "头像_锏.png"
+    },
+    "奥尔佳": {
+      "prts": "奥尔佳",
+      "file": "头像_奥尔佳.png"
+    },
+    "克莱门莎": {
+      "prts": "克莱门莎",
+      "file": "头像_克莱门莎.png"
+    },
+    "玛恩纳": {
+      "prts": "玛恩纳",
+      "file": "头像_玛恩纳.png"
+    },
+    "火陈": {
+      "prts": "赤刃明霄陈",
+      "file": "头像_赤刃明霄陈.png"
+    },
+    "莫菲丝": {
+      "prts": "莫菲丝",
+      "file": "头像_莫菲丝.png"
+    },
+    "贝洛内": {
+      "prts": "贝洛内",
+      "file": "头像_贝洛内.png"
+    },
+    "艾丽妮": {
+      "prts": "艾丽妮",
+      "file": "头像_艾丽妮.png"
+    },
+    "薇薇安娜": {
+      "prts": "薇薇安娜",
+      "file": "头像_薇薇安娜.png"
+    },
+    "维什戴尔": {
+      "prts": "维什戴尔",
+      "file": "头像_维什戴尔.png"
+    }
+  }
+}
