@@ -17,7 +17,7 @@
     ],
     "tier": 4,
     "universal": true,
-    "clubGroup": "辅助"
+    "clubGroup": "上限"
   },
   {
     "name": "薇薇安娜",
@@ -28,7 +28,7 @@
     ],
     "tier": 5,
     "universal": true,
-    "clubGroup": "辅助"
+    "clubGroup": "上限"
   },
   {
     "name": "霍尔海雅",
@@ -46,7 +46,7 @@
     ],
     "tier": 5,
     "universal": true,
-    "clubGroup": "辅助"
+    "clubGroup": "上限"
   },
   {
     "name": "夕",
@@ -190,7 +190,7 @@
     "tier": 5,
     "universal": true,
     "short": "M3",
-    "clubGroup": "辅助"
+    "clubGroup": "上限"
   },
   {
     "name": "凛御银灰",
@@ -202,7 +202,7 @@
     "tier": 5,
     "universal": true,
     "short": "异银",
-    "clubGroup": "辅助"
+    "clubGroup": "上限"
   },
   {
     "name": "卡涅利安",
@@ -240,5 +240,26 @@
       "协防干员"
     ],
     "board": false
+  },
+  {
+    "name": "哈洛德",
+    "bonds": [
+      "维多利亚",
+      "谢拉格"
+    ],
+    "tier": 2,
+    "universal": true,
+    "clubGroup": "辅助"
+  },
+  {
+    "name": "烛煌",
+    "bonds": [
+      "维多利亚",
+      "炎",
+      "迅捷"
+    ],
+    "tier": 6,
+    "universal": true,
+    "clubGroup": "辅助"
   }
 ]

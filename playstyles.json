@@ -3,7 +3,7 @@
   "game": "明日方舟 · 卫戍协议·规程",
   "dataVersion": "V3_1_1",
   "patch": "1.0.1",
-  "dataDate": "2026-12-26",
+  "dataDate": "2026-12-27",
   "playVersion": "2026.11.8（2026-12-02 更新）",
   "note": "abbr 为玩法简称；tactic 为策略名（卡片标题显示为「简称（策略名） 终端」）；category 为类别（四合院 / 走地）；coreBond 为核心盟约显示串，coreBonds 为核心盟约数组（可多个，全部被 ban 才「排除」）；secondaryBonds 为次要盟约；carry 为终端输出干员；keyOperators 为推荐卡「核心」行展示的干员；abbrParts 为标题中点分段的可选前缀（如 四姓灵锏 → 四姓·灵·锏）；coreLabel 为卡片上核心盟约的显示名（如 三姓 / 谢拉格/维多利亚）；altCarry 为终端被 ban 时的替换终端（如 荒拉→维什戴尔）。",
   "playstyles": [
@@ -160,7 +160,8 @@
       "confirmed": true,
       "notes": "",
       "keyOperators": [
-        "云迹"
+        "云迹",
+        "隐德来希"
       ]
     },
     {
@@ -258,7 +259,8 @@
       "notes": "",
       "keyOperators": [
         "陨星",
-        "霍尔海雅"
+        "霍尔海雅",
+        "溯源"
       ]
     }
   ]
