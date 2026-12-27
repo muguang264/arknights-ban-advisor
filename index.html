@@ -59,6 +59,26 @@ header h1{font-size:22px;margin:0 0 4px;letter-spacing:.5px}
 header .sub{color:var(--dim);font-size:13px}
 .badge{display:inline-block;font-size:11px;color:var(--cyan);border:1px solid #235;padding:1px 8px;border-radius:20px;margin-left:8px;vertical-align:middle}
 .badge.ver{color:#ffd166;border-color:#5a441f;margin-left:6px}
+/* ===== 艺术标题 ===== */
+.hero-head{min-width:0}
+.hero-title{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;margin:0 0 4px;font-size:26px;font-weight:800;letter-spacing:1.5px;line-height:1.2}
+.hero-emblem{flex:none;display:inline-flex;width:34px;height:34px;filter:drop-shadow(0 0 8px rgba(var(--cyan-rgb),.45))}
+.hero-emblem svg{width:100%;height:100%;display:block}
+.hero-text{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;background:linear-gradient(100deg,#ffffff 0%,#a9f1ff 22%,#37e2c8 44%,#ffd98a 68%,#ffffff 88%,#ffffff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(var(--cyan-rgb),.3));animation:heroSheen 9s linear infinite}
+.hero-text .ht-a{font-size:27px;font-weight:900;letter-spacing:3px}
+.hero-text .ht-sep{font-size:17px;font-weight:700;color:#ffd166;-webkit-text-fill-color:#ffd166;filter:drop-shadow(0 0 6px rgba(255,209,102,.6));transform:translateY(-1px)}
+.hero-text .ht-b{font-size:19px;font-weight:800;letter-spacing:1.5px}
+@keyframes heroSheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.hero-title .badge{margin-left:0}
+.hero-head{flex:1 1 auto}
+.hero-badges{margin-left:2px;align-items:center;gap:6px;flex-wrap:wrap}
+.hero-rule{height:1px;margin-top:7px;max-width:430px;background:linear-gradient(90deg,rgba(var(--cyan-rgb),.95),rgba(255,209,102,.72) 42%,rgba(255,209,102,0));position:relative}
+.hero-rule::before{content:'';position:absolute;left:0;top:-2px;width:5px;height:5px;background:#ffd166;transform:rotate(45deg);box-shadow:0 0 8px rgba(255,209,102,.8)}
+html[data-theme="light"] .hero-text{background-image:linear-gradient(100deg,#04202e 0%,#07596a 24%,#084f4a 44%,#8a4a00 68%,#04202e 88%,#04202e 100%);filter:none}
+html[data-theme="light"] .hero-emblem{filter:drop-shadow(0 1px 3px rgba(11,111,102,.35))}
+html[data-theme="light"] .hero-text .ht-sep{color:#a96a00;-webkit-text-fill-color:#a96a00;filter:none}
+@media(prefers-reduced-motion:reduce){.hero-text{animation:none}}
+@media(max-width:640px){.hero-title{font-size:21px}.hero-text .ht-a{font-size:21px}.hero-text .ht-b{font-size:15.5px}.hero-text .ht-sep{font-size:14px}.hero-emblem{width:28px;height:28px}.hero-rule{max-width:100%}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px}
 h2{font-size:16px;margin:0 0 16px;color:var(--h2);letter-spacing:.5px;font-weight:700}
 #drop{border:1.5px dashed var(--drop-line);border-radius:12px;padding:18px;text-align:center;color:var(--dim);cursor:pointer;transition:.15s;background:var(--drop-bg)}
@@ -157,9 +177,12 @@ button.ghost{background:var(--chip-bg);color:var(--dim);border:1px solid var(--l
 button.ghost:hover{color:var(--cyan);border-color:#2f6}
 .hint{font-size:13.5px;color:var(--dim);margin-top:10px;line-height:1.65;display:none}
 html.hints-on .hint{display:block}
-.help-panel{margin-top:20px}
-.help-title{font-size:14px;font-weight:700;color:var(--h2);letter-spacing:.5px;margin-bottom:6px}
-.help-line+.help-line{margin-top:6px}
+.hero-badges.hint{margin-top:0;line-height:1.45}
+html.hints-on .hero-badges.hint{display:inline-flex}
+header .sub.hint{margin-top:4px;font-size:13px;line-height:1.55}
+.combo-note.hint{font-size:12px;margin-top:2px;line-height:1.5}
+.hint-inline{display:none}
+html.hints-on .hint-inline{display:inline}
 .warn{color:var(--amber);font-size:13px}
 #status{font-size:13.5px;color:var(--dim);margin-top:10px}
 .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-24px);background:var(--toast-bg);border:1px solid var(--cyan);color:var(--toast-txt);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:transform .25s,opacity .25s;z-index:99;box-shadow:0 10px 34px rgba(0,0,0,.45);max-width:82vw}
@@ -197,11 +220,17 @@ html[data-theme="light"] .cat-btn.on{color:#fff}
 <body>
 <div class="wrap">
 <header>
-  <div>
-    <h1>卫戍协议 · ban位流派推荐</h1>
+  <div class="hero-head">
+    <h1 class="hero-title">
+      <span class="hero-emblem" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><defs><linearGradient id="heroGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#37e2c8"/><stop offset=".55" stop-color="#8fe9ff"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><path d="M18 2.8 32.6 18 18 33.2 3.4 18z" stroke="url(#heroGrad)" stroke-width="1.7" stroke-linejoin="round"/><path d="M18 8.2 26.4 18 18 27.8 9.6 18z" stroke="url(#heroGrad)" stroke-width="1.2" opacity=".85"/><path d="M19.6 11.2 14.4 18.4h3.4l-1.6 5.5 5.4-7.7h-3.5z" fill="url(#heroGrad)"/><circle cx="18" cy="1.6" r="1.25" fill="#ffd166"/><circle cx="18" cy="34.4" r="1.25" fill="#37e2c8"/></svg></span>
+      <span class="hero-text"><span class="ht-a">卫戍协议</span><span class="ht-sep">·</span><span class="ht-b">ban位流派推荐</span></span>
+      <span class="hero-badges hint"><span class="badge">离线 · 单文件</span><span class="badge ver" id="verBadge" title="页面版本日期">本地 · 更新 2026-12-27</span></span>
+    </h1>
+    <div class="sub hint">上传 ban 位界面截图，自动识别受限盟约并推荐可玩流派 · 数据 V3_1_1 / patch 1.0.1</div>
+    <div class="hero-rule" aria-hidden="true"></div>
   </div>
   <div class="head-tools">
-    <button id="hintBtn" class="theme-btn" type="button" title="显示 / 隐藏页面底部的说明小字"><span class="theme-ico">ⓘ</span><span>说明</span></button>
+    <button id="hintBtn" class="theme-btn" type="button" title="显示 / 隐藏说明小字（版本、提示等）"><span class="theme-ico">ⓘ</span><span>说明</span></button>
     <button id="themeBtn" class="theme-btn" type="button" title="切换 夜间 / 白天 模式"><span class="theme-ico" id="themeIcon">☾</span><span id="themeName">夜间</span></button>
   </div>
 </header>
@@ -220,6 +249,7 @@ html[data-theme="light"] .cat-btn.on{color:#fff}
 <div class="panel" id="opPanel" style="display:none">
   <h2>2. 次要盟约叠层ban位</h2>
   <div id="opboard"></div>
+  <div class="hint">行为盟约、列为等阶（Ⅰ–Ⅵ 阶）；红色划线为当前 ban 位下不可用的干员。</div>
 </div>
 
 <div class="panel" id="recPanel" style="display:none">
@@ -239,18 +269,11 @@ html[data-theme="light"] .cat-btn.on{color:#fff}
     <aside id="comboPanel" class="combo-panel" style="display:none" aria-label="可使用的四合院组合">
       <div class="combo-title">可使用的四合院组合</div>
       <div id="comboList" class="combo-list"></div>
+      <div class="combo-note hint">空弦 + 华法琳（ff0）/ 佩佩 叠加远见</div>
     </aside>
   </div>
-</div>
 
-<div class="panel hint help-panel" id="helpPanel">
-  <div class="help-title">说明</div>
-  <div class="help-line"><b>离线 · 单文件</b>（直接双击 index.html 即可使用，无需联网） · <b id="verBadge" title="页面版本日期">本地 · 更新 2026-12-27</b> · 数据 V3_1_1 / patch 1.0.1</div>
-  <div class="help-line">上传 ban 位界面截图，自动识别受限盟约并推荐可玩流派；再次打开页面会自动恢复上次识别结果。</div>
-  <div class="help-line" id="helpRestore" style="display:none"></div>
-  <div class="help-line">可使用的四合院组合：<b>空弦 + 华法琳（ff0）/ 佩佩 叠加远见</b>（远见未被 ban，且空弦与华法琳、佩佩之一可用时可叠远见，此时默认优先显示四合院，否则显示走地）。</div>
-  <div class="help-line">2. 次要盟约叠层 ban 位：行为盟约、列为等阶（Ⅰ–Ⅵ 阶）；红色划线为当前 ban 位下不可用的干员。</div>
-  <div class="help-line">3. 流派推荐排序：完全可玩 → 降级（受限次要盟约越少越靠前）→ 排除；边框颜色与徽标表示状态。用上方按钮切换「四合院 / 走地」总览；按 <b style="color:var(--cyan)">空格</b> 可再抽一次随机推荐；点击蓝色卡片可关闭其高亮。</div>
+  <div class="hint">排序：完全可玩 → 降级（受限次要盟约越少越靠前）→ 排除；边框颜色与徽标表示状态。用上方按钮切换「四合院 / 走地」总览（默认优先进攻四合院：空弦 + 华法琳/佩佩 可叠远见时显示四合院，否则显示走地）。按 <b style="color:var(--cyan)">空格</b> 可再抽一次随机推荐；点击蓝色卡片可关闭其高亮。</div>
 </div>
 
 </div>
@@ -492,7 +515,6 @@ var OPERATORS = [{"name": "格雷伊", "bonds": ["精准", "灵巧"], "tier": 2,
       if(!res.layout.cols || res.layout.cols.length<6){ throw new Error('未能定位盟约网格，请上传完整的 ban 位界面截图'); }
       cells=res.cells;
       lowConf=cells.some(function(c){return c.score<0.30;});
-      var hr0=document.getElementById('helpRestore'); if(hr0){ hr0.style.display='none'; hr0.textContent=''; }
       $('#status').textContent='识别完成：共 '+cells.length+' 个盟约';
       render();
       saveState(img);
@@ -531,7 +553,7 @@ var OPERATORS = [{"name": "格雷伊", "bonds": ["精准", "灵巧"], "tier": 2,
         $('#drop').classList.add('hasimg');
       }catch(e){}
     }
-    var hr=document.getElementById('helpRestore'); if(hr){ hr.textContent='已恢复上次识别结果：共 '+cells.length+' 个盟约'; hr.style.display=''; }
+    $('#status').innerHTML='<span class="hint-inline">已恢复上次识别结果：共 '+cells.length+' 个盟约</span>';
     render();
   }
   window.__restoreState=restoreState;
