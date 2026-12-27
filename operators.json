@@ -17,7 +17,7 @@
     ],
     "tier": 4,
     "universal": true,
-    "clubGroup": "上限"
+    "clubGroup": "辅助"
   },
   {
     "name": "薇薇安娜",
@@ -28,7 +28,7 @@
     ],
     "tier": 5,
     "universal": true,
-    "clubGroup": "上限"
+    "clubGroup": "辅助"
   },
   {
     "name": "霍尔海雅",
@@ -46,7 +46,7 @@
     ],
     "tier": 5,
     "universal": true,
-    "clubGroup": "上限"
+    "clubGroup": "辅助"
   },
   {
     "name": "夕",
@@ -64,7 +64,8 @@
       "迅捷"
     ],
     "tier": 5,
-    "group": "奥术"
+    "group": "奥术",
+    "clubGroup": "叠层手"
   },
   {
     "name": "空弦",
@@ -190,7 +191,7 @@
     "tier": 5,
     "universal": true,
     "short": "M3",
-    "clubGroup": "上限"
+    "clubGroup": "辅助"
   },
   {
     "name": "凛御银灰",
@@ -202,7 +203,7 @@
     "tier": 5,
     "universal": true,
     "short": "异银",
-    "clubGroup": "上限"
+    "clubGroup": "辅助"
   },
   {
     "name": "卡涅利安",
