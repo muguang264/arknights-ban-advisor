@@ -57,5 +57,11 @@
       "prts": "维什戴尔",
       "file": "头像_维什戴尔.png"
     }
+  },
+  "heroIcon": {
+    "prts": "星源",
+    "skin": "skin1（所愿）",
+    "file": "头像_星源_skin1.png",
+    "note": "页头标题图标：PRTS 星源皮肤头像（所愿），缩为 96x96 WebP 后 base64 直接内嵌在 header 的 .hero-emblem img 中。"
   }
 }
