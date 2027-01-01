@@ -45,6 +45,7 @@
       "confirmed": true,
       "notes": "无核心盟约",
       "keyOperators": [
+        "格雷伊",
         "霍尔海雅"
       ],
       "altCarry": "维什戴尔"
@@ -67,7 +68,9 @@
       "carryAbbr": "新能",
       "confirmed": true,
       "notes": "",
-      "keyOperators": [],
+      "keyOperators": [
+        "格雷伊"
+      ],
       "abbrParts": [
         "谢",
         "精灵"
@@ -119,7 +122,8 @@
       "confirmed": true,
       "notes": "",
       "keyOperators": [
-        "华法琳"
+        "华法琳",
+        "卡涅利安"
       ]
     },
     {
@@ -140,7 +144,8 @@
       "notes": "",
       "keyOperators": [
         "云迹",
-        "星源"
+        "星源",
+        "帕拉斯"
       ]
     },
     {
@@ -223,7 +228,9 @@
       "carryAbbr": "贝洛内",
       "confirmed": true,
       "notes": "",
-      "keyOperators": []
+      "keyOperators": [
+        "锏"
+      ]
     },
     {
       "id": "zoudi-iberia-skillful-swift-eriniya",
