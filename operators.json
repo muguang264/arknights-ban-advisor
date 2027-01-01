@@ -262,5 +262,14 @@
     "tier": 6,
     "universal": true,
     "clubGroup": "辅助"
+  },
+  {
+    "name": "星源",
+    "bonds": [
+      "助力",
+      "奇迹"
+    ],
+    "tier": 2,
+    "board": false
   }
 ]

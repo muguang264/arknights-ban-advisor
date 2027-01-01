@@ -139,7 +139,8 @@
       "confirmed": true,
       "notes": "",
       "keyOperators": [
-        "云迹"
+        "云迹",
+        "星源"
       ]
     },
     {
@@ -160,6 +161,7 @@
       "confirmed": true,
       "notes": "",
       "keyOperators": [
+        "格雷伊",
         "云迹",
         "隐德来希"
       ]
@@ -180,7 +182,9 @@
       "carryAbbr": "火陈",
       "confirmed": true,
       "notes": "",
-      "keyOperators": []
+      "keyOperators": [
+        "华法琳"
+      ]
     },
     {
       "id": "zoudi-victoria-skillful-mofeisi",
@@ -199,7 +203,8 @@
       "confirmed": true,
       "notes": "",
       "keyOperators": [
-        "云迹"
+        "云迹",
+        "空弦"
       ]
     },
     {
@@ -237,7 +242,9 @@
       "carryAbbr": "艾丽妮",
       "confirmed": true,
       "notes": "",
-      "keyOperators": []
+      "keyOperators": [
+        "卡涅利安"
+      ]
     },
     {
       "id": "zoudi-leithania-skillful-swift-arcane-viviana",
